@@ -3,7 +3,7 @@ name: ai-avatar-video
 description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first, look stills, a preview still, one proof clip, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover or make_avatar_look, and before approving or editing avatar clips."
 ---
 
-> Vexur's `ai-avatar-video` playbook, version 1. With the Vexur connector connected, call `get_skill` with key `ai-avatar-video` first and follow that live version wherever the two differ.
+> Vexur's `ai-avatar-video` playbook, version 2. With the Vexur connector connected, call `get_skill` with key `ai-avatar-video` first and follow that live version wherever the two differ.
 
 # AI avatar video
 
@@ -11,6 +11,8 @@ description: "Make a video with the person's own AI avatar, from the readiness c
 The person wants a video of themselves made with their AI avatar: a reel, an ad, a founder message, a campaign video. Read this before the first avatar call. For cutting, captions and exports also read the reel editing playbook.
 
 The cost of avatar video is rejected takes, not the price per second. Words and stills are cheap, clips are not. So the order below spends on clips last.
+
+Paid makes come out of the team's AI credits or wallet. Say the price and wait for a yes every time.
 
 ## The path, in order
 
@@ -40,7 +42,7 @@ Nothing is generated until the person says yes to the exact words.
 Before paying for a scene clip, call `make_avatar_scene_clip` with `preview_still: true` and the same description. You get one picture in seconds for about a third of an 8 second clip. Check the place, the framing, the outfit and who else is in shot. It comes from the picture model, so it shows no movement or sound and the clip can frame things a little differently. Show the person the link (it lasts about an hour and is not saved).
 
 ### 5. One proof clip of the hardest shot
-Make one clip of 5 to 8 seconds of the shot most likely to fail: the call to action line, a pan to another person, wind and movement. Check it yourself before showing it: are the words right, is there an invented face or logo. Change one thing per retry. After two takes of the same shot, change the line or the shot.
+Make one clip of 5 to 8 seconds of the shot most likely to fail: the call to action line, a pan to another person, wind and movement. You cannot watch or listen to a clip. What you can check is in the tool answers: the status, the seconds, and the script or description you sent. Say that is all you checked. Give the person the `watch_url` and ask them to watch the clip for the words actually spoken, an invented face or logo, and lip sync, before it is approved. Never say a clip was checked when it was not watched. Change one thing per retry. After two takes of the same shot, change the line or the shot.
 
 ### 6. The takes, cheapest route first
 - `make_avatar_voiceover` for lines spoken over screens or footage. It is the cheapest way to hear a line, so test a risky word here first.
@@ -50,16 +52,18 @@ Make one clip of 5 to 8 seconds of the shot most likely to fail: the call to act
 Each paid call is two calls: the first returns the price and makes nothing; the second sends `confirm_cost: true` and `agreed_cents`. Send `hub_campaign_id` on every make call for a campaign.
 
 ### 7. The cost line
-Every make answer carries `usage`: what was made today and for the campaign, and the cost so far. Put `usage.cost_line` in every reply that makes or shows a video. "Free for owners" means the owner is not charged; the estimate is still what it cost.
+Every make answer carries `usage`: what was made today and for the campaign, and the cost so far. Put `usage.cost_line` in every reply that makes or shows a video. "Free for owners" appears only on Vexur's own platform owner accounts; a customer's team owner is charged like anyone else.
 
 ### 8. Approve the clips
-A clip must be approved by the person whose avatar it is before it can be used. Show them the `watch_url` from `get_avatar_video`. They approve it in Vexur (Marketing Lab, Content, AI Avatar, Videos), or they say yes in the chat and you call `approve_avatar_video` with `person_said_yes: true`. Only on their own yes to that exact clip. Never on your own judgement.
+A clip must be approved by the person whose avatar it is before it can be used. Give them the `watch_url` from `get_avatar_video`. They watch the clip and approve it themselves in Vexur: Marketing Lab > Content > AI Avatar > Videos. Then wait. When they say it is done, check `get_avatar_video`: an approved clip has a `media_id`. Never approve for them and never on your own judgement.
+
+`approve_avatar_video` is for Vexur staff only (`get_my_avatar` answers `approve_in_chat: true` for them). For anyone else it is refused and approves nothing, so do not call it and do not retry it. Staff: only on their own yes to that exact clip after they watched it, with `person_said_yes: true`.
 
 ### 9. Cut it in Reel Studio
 With the `media_id` of each approved clip: `get_reel_capabilities`, `create_reel_project`, `edit_reel_project`, `preview_reel`, then `queue_reel_exports`. Lettering and captions are added in the edit, never asked of the video model. Vertical 9:16 first, other shapes after. A queued preview is not a rendered one: wait for it once, do not poll in a loop.
 
 ### 10. Check it, then show it
-Watch for: the words actually spoken, a face or logo the model invented, frozen hair in a shot that should move, captions over the face. Give the person the finished video, one line on what you checked, one line on what only they can judge (lip sync, how natural it looks, "leed" against "led"), and the cost line. Nothing is posted until they say so.
+You cannot watch or listen to the finished cut either. Check what the tool answers show: the status, the seconds, the caption text and the scripts you sent. Give the person the finished video with one line on what you checked from the tool answers, one line on what only they can judge by watching (the words actually spoken, a face or logo the model invented, frozen hair in a shot that should move, captions over the face, lip sync, how natural it looks, "leed" against "led"), and the cost line. Never say the video was checked when it was not watched. Nothing is posted until they say so.
 
 ## What the tools cannot do
 - No second recurring character. Other people are background only, and their faces can come out as the avatar's face.

@@ -1,6 +1,6 @@
 {
-  "content_hash": "bc2945a0433e2ba4ad2c7a02ca15ee81902cc18e028aa0b7d269d48e00699b49",
-  "plugin_version": "1.0.19",
+  "content_hash": "a205aad4d68013e378a7e93b08d28b4480d77f32d2d6f0bb4972f7527f71b543",
+  "plugin_version": "1.0.20",
   "skills": [
     {
       "name": "org-role",
@@ -85,7 +85,7 @@
     {
       "name": "ai-avatar-video",
       "key": "ai-avatar-video",
-      "version": 1
+      "version": 2
     },
     {
       "name": "blog",
