@@ -1,66 +1,66 @@
 {
-  "content_hash": "13b1850b6a3e17968abdc50d8b984c9d5b81e195224fde8d433ec69f35e72077",
-  "plugin_version": "1.0.21",
+  "content_hash": "1e229e780bf3243866fbfcfb713d34da5172132bf47dc3f1424b0d7621f07a92",
+  "plugin_version": "1.0.22",
   "skills": [
     {
-      "name": "org-role",
-      "key": "org-role",
-      "version": 5
-    },
-    {
-      "name": "task-router",
-      "key": "task-router",
-      "version": 23
-    },
-    {
-      "name": "landing-page-builder",
-      "key": "landing-page-builder",
-      "version": 11
-    },
-    {
-      "name": "social",
-      "key": "social",
-      "version": 7
-    },
-    {
-      "name": "conversations",
-      "key": "conversations",
-      "version": 4
-    },
-    {
-      "name": "campaign",
-      "key": "campaign",
-      "version": 16
-    },
-    {
-      "name": "ads",
-      "key": "ads",
-      "version": 7
-    },
-    {
-      "name": "newsletter-email",
-      "key": "newsletter-email",
+      "name": "vexur-org-role",
+      "key": "vexur-org-role",
       "version": 6
     },
     {
-      "name": "contacts-and-deals",
-      "key": "crm",
+      "name": "vexur-task-router",
+      "key": "vexur-task-router",
+      "version": 24
+    },
+    {
+      "name": "vexur-landing-page-builder",
+      "key": "vexur-landing-page-builder",
+      "version": 12
+    },
+    {
+      "name": "vexur-social",
+      "key": "vexur-social",
+      "version": 8
+    },
+    {
+      "name": "vexur-conversations",
+      "key": "vexur-conversations",
       "version": 5
     },
     {
-      "name": "automations",
-      "key": "automations",
-      "version": 3
+      "name": "vexur-campaign",
+      "key": "vexur-campaign",
+      "version": 17
     },
     {
-      "name": "lead-followup",
-      "key": "lead-followup",
+      "name": "vexur-ads",
+      "key": "vexur-ads",
+      "version": 8
+    },
+    {
+      "name": "vexur-newsletter-email",
+      "key": "vexur-newsletter-email",
+      "version": 7
+    },
+    {
+      "name": "vexur-crm",
+      "key": "vexur-crm",
+      "version": 6
+    },
+    {
+      "name": "vexur-automations",
+      "key": "vexur-automations",
       "version": 4
     },
     {
-      "name": "property-analysis",
-      "key": "property-analysis",
-      "version": 12
+      "name": "vexur-lead-followup",
+      "key": "vexur-lead-followup",
+      "version": 5
+    },
+    {
+      "name": "vexur-property-analysis",
+      "key": "vexur-property-analysis",
+      "version": 13
     },
     {
       "name": "vexur-reel-editor",
@@ -68,44 +68,44 @@
       "version": 16
     },
     {
-      "name": "website-editor",
-      "key": "website-editor",
-      "version": 5
-    },
-    {
-      "name": "airbnb-analysis",
-      "key": "airbnb-analysis",
-      "version": 1
-    },
-    {
-      "name": "project-feasibility",
-      "key": "project-feasibility",
-      "version": 2
-    },
-    {
-      "name": "ai-avatar-video",
-      "key": "ai-avatar-video",
-      "version": 7
-    },
-    {
-      "name": "blog",
-      "key": "blog",
-      "version": 8
-    },
-    {
-      "name": "ba-property-pipeline",
-      "key": "ba-property-pipeline",
-      "version": 3
-    },
-    {
-      "name": "portfolio-blueprint",
-      "key": "portfolio-blueprint",
+      "name": "vexur-website-editor",
+      "key": "vexur-website-editor",
       "version": 6
     },
     {
-      "name": "sales-agent",
-      "key": "sales-agent",
+      "name": "vexur-airbnb-analysis",
+      "key": "vexur-airbnb-analysis",
       "version": 2
+    },
+    {
+      "name": "vexur-project-feasibility",
+      "key": "vexur-project-feasibility",
+      "version": 3
+    },
+    {
+      "name": "vexur-ai-avatar-video",
+      "key": "vexur-ai-avatar-video",
+      "version": 9
+    },
+    {
+      "name": "vexur-blog",
+      "key": "vexur-blog",
+      "version": 9
+    },
+    {
+      "name": "vexur-ba-property-pipeline",
+      "key": "vexur-ba-property-pipeline",
+      "version": 4
+    },
+    {
+      "name": "vexur-portfolio-blueprint",
+      "key": "vexur-portfolio-blueprint",
+      "version": 7
+    },
+    {
+      "name": "vexur-sales-agent",
+      "key": "vexur-sales-agent",
+      "version": 3
     }
   ]
 }
