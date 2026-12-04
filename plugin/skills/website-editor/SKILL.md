@@ -3,7 +3,7 @@ name: website-editor
 description: "Change the wording, images, pages or styling of the customer's real website without them needing GitHub. Read and edit the file snapshot; the customer checks the change in Website Lab Preview or a preview link, then publishes it from Website Lab. Use when the user wants anything on their own website changed or checked."
 ---
 
-> Vexur's `website-editor` playbook, version 4. With the Vexur connector connected, call `get_skill` with key `website-editor` first and follow that live version wherever the two differ.
+> Vexur's `website-editor` playbook, version 5. With the Vexur connector connected, call `get_skill` with key `website-editor` first and follow that live version wherever the two differ.
 
 # Website: edit the customer's site and preview the change
 
@@ -41,7 +41,7 @@ Change a fact in `lib/site.ts` rather than hunting the same string through the c
 
 ## Editing rules
 - Send whole files. A fragment, a diff, or a placeholder like "// rest unchanged" destroys the file, because the content you send replaces it entirely.
-- Australian English, and no em dashes anywhere in customer-visible copy.
+- Follow the voice the person gives you; with none, use Australian English and no em dashes anywhere in customer-visible copy.
 - Do not restructure layouts, redesign sections, or add libraries. Copy and content edits are safe; a layout rebuild is a template change and belongs with the Vexur team.
 - Keep edits small. Several small changes beat one large one, because a failed build is easier to read.
 - Never invent business facts. Ask for a real phone number, fee or testimonial rather than filling one in.

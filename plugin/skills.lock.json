@@ -1,6 +1,6 @@
 {
-  "content_hash": "a205aad4d68013e378a7e93b08d28b4480d77f32d2d6f0bb4972f7527f71b543",
-  "plugin_version": "1.0.20",
+  "content_hash": "13b1850b6a3e17968abdc50d8b984c9d5b81e195224fde8d433ec69f35e72077",
+  "plugin_version": "1.0.21",
   "skills": [
     {
       "name": "org-role",
@@ -10,37 +10,37 @@
     {
       "name": "task-router",
       "key": "task-router",
-      "version": 21
+      "version": 23
     },
     {
       "name": "landing-page-builder",
       "key": "landing-page-builder",
-      "version": 8
+      "version": 11
     },
     {
       "name": "social",
       "key": "social",
-      "version": 6
+      "version": 7
     },
     {
       "name": "conversations",
       "key": "conversations",
-      "version": 3
+      "version": 4
     },
     {
       "name": "campaign",
       "key": "campaign",
-      "version": 15
+      "version": 16
     },
     {
       "name": "ads",
       "key": "ads",
-      "version": 6
+      "version": 7
     },
     {
       "name": "newsletter-email",
       "key": "newsletter-email",
-      "version": 4
+      "version": 6
     },
     {
       "name": "contacts-and-deals",
@@ -55,7 +55,7 @@
     {
       "name": "lead-followup",
       "key": "lead-followup",
-      "version": 3
+      "version": 4
     },
     {
       "name": "property-analysis",
@@ -70,7 +70,7 @@
     {
       "name": "website-editor",
       "key": "website-editor",
-      "version": 4
+      "version": 5
     },
     {
       "name": "airbnb-analysis",
@@ -85,12 +85,12 @@
     {
       "name": "ai-avatar-video",
       "key": "ai-avatar-video",
-      "version": 2
+      "version": 7
     },
     {
       "name": "blog",
       "key": "blog",
-      "version": 6
+      "version": 8
     },
     {
       "name": "ba-property-pipeline",

@@ -3,11 +3,17 @@ name: ads
 description: "Paid ads on Facebook, Instagram, Google and LinkedIn: ask the goal, where people land and the budget first. Ads go live when published (or on a future start date). Read the confirmation sentence word for word, get a clear yes, then publish."
 ---
 
-> Vexur's `ads` playbook, version 6. With the Vexur connector connected, call `get_skill` with key `ads` first and follow that live version wherever the two differ.
+> Vexur's `ads` playbook, version 7. With the Vexur connector connected, call `get_skill` with key `ads` first and follow that live version wherever the two differ.
 
 # Paid ads
 
 Paid ads spend real money and they start spending when you publish. Ask first, draft second, publish only after a clear yes.
+
+A video of the person's own AI avatar is made with the `ai-avatar-video` playbook (`get_skill` ai-avatar-video) before it is used here. Before an avatar video runs as an ad, ask the person whether they want an AI label on it, and tell them Meta asks for one on realistic AI video.
+
+## 0. Check the connections first
+
+Call `list_social_connections` (is the Facebook Page or Instagram account connected, and not expired) and `get_integration_health` (is the ad account connected and healthy). Tell the person plainly what is missing and where to connect it (social accounts are reconnected in Marketing Lab; the health answer names the rest) before you build a draft that needs it.
 
 ## 1. Ask these in order, and wait for each answer
 
@@ -63,6 +69,8 @@ For a Facebook or Instagram ad, call `preview_ad_campaign_draft` with the draft 
 The sentence always ends "It goes live as soon as you publish." even when the spend part says "starting on <date>". Read both and say plainly: the ad is created at publish and delivers from that date.
 
 If you change the draft with `update_ad_campaign_draft` after they heard it, read the new sentence and use the new hash: any change makes the old hash stale, and publish refuses a stale or missing one. Never make a hash up.
+
+If the destination is a Vexur page or landing page (`vexur_page`), call `get_landing_page` first and check its status is published. An ad pointed at a draft page sends people nowhere: say so, and do not publish the ad until the page is published.
 
 When they say yes, call `publish_ad_campaign` with `confirm_spend: true` and that `confirmation_hash`. All three platforms start at publish, or on the start date when it is in the future. Only Google and LinkedIn also need `go_live: true` when there is no future start date, passed after the yes. Do not pass `confirm_spend: true` before the person has said yes.
 

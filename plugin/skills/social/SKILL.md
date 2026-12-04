@@ -3,7 +3,7 @@ name: social
 description: "Use for organic social: drafting, scheduling and publishing posts, stories and reels across Facebook, Instagram, LinkedIn, Google Business, TikTok and YouTube, and for getting media into the Vexur library. Covers choosing WHICH connected account posts, token expiry and reconnects, approval modes and Meta publish proof. Not for paid ads or campaign launches."
 ---
 
-> Vexur's `social` playbook, version 6. With the Vexur connector connected, call `get_skill` with key `social` first and follow that live version wherever the two differ.
+> Vexur's `social` playbook, version 7. With the Vexur connector connected, call `get_skill` with key `social` first and follow that live version wherever the two differ.
 
 # Social: posts, reels, and media
 
@@ -11,6 +11,8 @@ description: "Use for organic social: drafting, scheduling and publishing posts,
 Organic social work end to end: drafting, scheduling and publishing posts and stories across Facebook, Instagram, LinkedIn, GBP, TikTok and YouTube; publishing reels from rendered video; and getting media assets into or out of the Vexur library (which every post, reel and ad depends on). Not for paid ads or campaign launches: that is the campaign playbook.
 
 Inner routing: ordinary posts and stories are Part 1. Reels (a finished 9:16 MP4) are Part 2. Media ingestion and management is Part 3; read it before attaching any asset.
+
+A video of the person's own AI avatar is made with the `ai-avatar-video` playbook (`get_skill` ai-avatar-video), then posted here. Before posting one, ask the person whether they want an AI label on it, and tell them Meta and TikTok ask for one on realistic AI video.
 
 ## Part 1: Draft, schedule and publish social posts
 
@@ -38,7 +40,7 @@ The rule: **a platform is not a destination.** "LinkedIn" is not an answer to "w
 - **Company pages on LinkedIn** are just a different connection: choose the company connection_id and the post goes out as the company. There is no separate switch to flip.
 - **Expiry is not the same as disconnected.** LinkedIn, Facebook and Instagram tokens CANNOT be refreshed by Vexur; when they expire the user must reconnect in Marketing Lab by hand, and anything scheduled past that date fails. YouTube, TikTok and Google Business refresh themselves. `list_social_connections` marks each account with expired, expires_soon, auto_refreshes and needs_reconnect, and lists platforms_needing_reconnect. When an account expires soon, say so before scheduling anything beyond that date.
 - Twitter/X is not supported at all on this surface. Requests for it get "X/Twitter is not enabled for Vexur".
-- schedule_at without a UTC offset is interpreted as Australia/Perth (+08:00, no DST). Date-only strings mean midnight Perth. Past times are rejected. When the user means another timezone, include the offset explicitly.
+- schedule_at without a UTC offset is read in the team's timezone (Australia/Perth, +08:00 with no daylight saving, if none is set). A date on its own keeps that day. Past times are rejected. When the user means another timezone, include the offset explicitly.
 - schedule_at passed at draft time: a review-first connection, or a team member lacking publish permission, silently saves the post as pending_approval with the reason in notes[]. A connection without Send / publish for Social is refused the schedule instead. The call succeeds; only notes[] tells you.
 - The standalone `schedule_social_post` tool on an existing post behaves differently: a review-first connection converts it to pending_approval (the reason arrives in a singular note field), but a caller lacking publish permission gets a hard error, not a silent conversion. Always report the true stored status, never "scheduled" by assumption.
 - **A scheduled_at value does not mean a post is scheduled.** Unscheduling in the app leaves the old timestamp on a draft. `list_social_posts` sets scheduled_at_is_stale on any post whose slot has passed while it is not in scheduled status; such a post will never publish on its own. Never describe it as scheduled. Offer to reschedule it.
@@ -85,7 +87,7 @@ A finished 9:16 MP4 on a public https URL. MCP does not render video. If the fil
 - TikTok videos go to the creator's TikTok inbox as drafts until TikTok approves Vexur for direct posting. Tell the user to open TikTok to finish posting; never promise a TikTok is live. YouTube uploads are public unless privacy_status says otherwise, and YouTube requires a made-for-kids answer, so ask when unsure.
 - Platform video constraints differ: Instagram reels 3 to 90 seconds and 100MB; Facebook reels 3 to 90 seconds and 1GB; TikTok 3 to 600 seconds and 287MB; YouTube up to 500MB. Check `get_social_platform_specs` when in doubt.
 - Caption limits still apply (Instagram and TikTok 2200, YouTube 5000).
-- schedule_at without an offset means Australia/Perth; past times are rejected.
+- schedule_at without an offset is read in the team's timezone (Australia/Perth if none is set); past times are rejected.
 - schedule_at at draft time from a review-first connection or without publish permission saves the post as pending_approval silently, with the reason in notes[]. The standalone `schedule_social_post` call converts to pending_approval for a review-first connection (reason in a singular note field), but a caller lacking publish permission gets a hard error instead. Report the true status from the response.
 - `list_reel_drafts` is a different thing: it lists Reel Studio timeline projects the user edits and exports in the app. It does not list posts created by `create_reel_draft`; those are social posts, found via `list_social_posts`.
 

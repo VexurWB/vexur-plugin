@@ -3,7 +3,7 @@ name: landing-page-builder
 description: "Everything landing pages: build pages with the two-phase token contract, wire and repair {{VEXUR_*}} connectors (forms, calendars, booking links, webinars, quiz, phone, reviews), create lead forms, hand drafts off for publishing on review-first connections, and read page leads. Use for any landing page task."
 ---
 
-> Vexur's `landing-page-builder` playbook, version 8. With the Vexur connector connected, call `get_skill` with key `landing-page-builder` first and follow that live version wherever the two differ.
+> Vexur's `landing-page-builder` playbook, version 11. With the Vexur connector connected, call `get_skill` with key `landing-page-builder` first and follow that live version wherever the two differ.
 
 # Landing pages: build, wire connectors, and capture leads
 
@@ -35,6 +35,12 @@ Inner routing: building a page is Part 1. Bindings and validation are Part 2. Fo
 - Write times and dates the page states as facts with their real timezone, and never build a countdown to a date that will pass while the page is live. A calendar embed shows each visitor times in their own timezone, so never state the host's hours or timezone beside it.
 - Slugs are unique across Vexur; the create response gives a free one. MCP cannot rename a slug.
 
+### Video on the page
+- Use {{VEXUR_VIDEO:primary}} for the page's video. Do not hand-write your own video embed or iframe.
+- An uploaded video file (mp4, m4v, mov, webm) gets a player that fits the file's own shape, so a portrait 9:16 video shows at its real size. A YouTube or streamed video is always shown in a 16:9 box and a portrait video will look like a thin strip in it. For a portrait video, tell the user to upload the file in Vexur instead.
+- Do not state the video's length or contents in the copy (for example 'watch the 2-minute video') unless the user gave it. Otherwise say 'Watch the video'.
+- A video of the person's own AI avatar is made with the `ai-avatar-video` playbook (`get_skill` ai-avatar-video) and approved by that person first. Then call `list_media` with type video and take the row whose `id` equals the approved clip's `media_id` (follow `next_cursor` if it is not on the first page). Pass it in `intake.assets` on `create_landing_page` as { id: that id, name: its `file_name`, url: its `file_url`, kind: "video", source: "upload" }, and put {{VEXUR_VIDEO:primary}} where it plays. A portrait file keeps its own shape. Before an avatar video goes on a page, ask the person whether they want an AI label on it.
+
 ### Done means
 Validation shows zero errors, and either `publish_landing_page` returned a `public_url` that renders working connectors, or (handoff) the user has the `editor_url` and knows exactly what to publish and where.
 
@@ -48,6 +54,7 @@ Validation shows zero errors, and either `publish_landing_page` returned a `publ
 - {{VEXUR_PHONE}} is a whole call button: never nest it inside a link, button or label. Use {{VEXUR_PHONE_NUMBER}} for the number in a sentence and {{VEXUR_PHONE_LINK}} for an href. The team phone is used when no intake number is set.
 - {{VEXUR_REVIEWS}} / {{VEXUR_REVIEWS_LINK}} need `google_review_url`.
 - {{VEXUR_QUIZ}} needs `quiz_topic` (an error without it). Its gate asks for name, email and Mobile.
+- {{VEXUR_VIDEO:primary}} is the page's main video, and {{VEXUR_ASSET:hero}}, {{VEXUR_ASSET:logo}} and {{VEXUR_ASSET:gallery}} place the account's own images. They only show media the user has added in Vexur, so use them only when the user has supplied that media. See 'Video on the page' in Part 1 above.
 - Any other {{VEXUR_*}} token is an `unknown_token` error. Fix the spelling; never leave it for the visitor to see.
 
 ### Errors (block publish and handoff)

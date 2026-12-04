@@ -3,7 +3,7 @@ name: blog
 description: "Draft a blog post from the account's blog template into the Website Lab blog CMS with the SEO fields, images and campaign link filled, then release it only on the user's say-so. Use when the user wants a blog post written, scheduled or published."
 ---
 
-> Vexur's `blog` playbook, version 6. With the Vexur connector connected, call `get_skill` with key `blog` first and follow that live version wherever the two differ.
+> Vexur's `blog` playbook, version 8. With the Vexur connector connected, call `get_skill` with key `blog` first and follow that live version wherever the two differ.
 
 # Blog: draft, structure and release a post
 
@@ -15,22 +15,22 @@ Writing or updating a blog post in the Website Lab blog CMS: a new article, a po
 
 ## Steps
 1. Agree the subject, the reader and the one thing they should do at the end. One post, one point.
-2. Use the account's blog template (`list_blog_templates`) and write the body as plain sections: h2, h3, p, ul, ol, blockquote, img, table, strong, em, a (anything else is flattened to text). The vx-post house layout is for the Vexur team only: never use the `vx-post` wrapper for a customer's post. Never include a `<style>` block, and never write [INFO_CARD], [CTA] or [PULL_QUOTE] markers.
+2. Use the account's blog template (`list_blog_templates`) and write the body as plain sections: h2, h3, p, ul, ol, blockquote, img, table, strong, em, a (anything else is flattened to text), plus the note, call to action, pull quote and video blocks in Design tools. Use the `vx-post` house layout only when the user asks for that look (see Design). Never include a `<style>` block, and never write [INFO_CARD], [CTA] or [PULL_QUOTE] markers.
 3. Images: reuse a library item from `list_media` or bring one in with `upload_media`, then reference its public URL in an img tag with alt text.
-4. `create_blog_post_draft` with title, content_html, excerpt, slug (lowercase words and hyphens only), tags, meta_title (under 60 characters), meta_description (under 155), hub_campaign_id when it belongs to a campaign, and scheduled_for only when the user asked for a date. A time without a UTC offset is read as Australia/Perth.
+4. `create_blog_post_draft` with title, content_html, excerpt, slug (lowercase words and hyphens only), tags, meta_title (under 60 characters), meta_description (under 155), hub_campaign_id when it belongs to a campaign, and scheduled_for only when the user asked for a date. A time without a UTC offset is read in the team's timezone (Australia/Perth if none is set).
 5. Read the response back: the post id, its status and where it appears (Marketing Lab, CMS, Blog, then the blog editor).
 6. Release only when asked. `publish_blog_post` publishes now, or schedules with scheduled_for. The post needs somewhere to appear (a Website Lab site, a public blog slug, a website blog URL, or the blog widget switched on); the tool says so when it has none. Launching a campaign never publishes its blog draft.
 
 ## Rules and gotchas
-- There is no update tool. A plain draft is edited in the blog editor. Get the body right before creating it.
+- To change a draft or scheduled post, use `update_blog_post_draft` (read it first with `get_blog_post`). A published post is changed in the blog editor.
 - Excerpt, meta title and meta description are what listings and search show. Write them rather than leaving them to be derived.
 - Slugs are permanent once shared. Keep them to lowercase words and hyphens; apostrophes and punctuation have broken live links before.
-- No em dashes, Australian spelling, no price, no compliance outcome claims, and never lead a title with AI. A claim needs a checkable basis or it is left out.
+- Follow the voice the person gives you; with none, use Australian spelling and no em dashes. No compliance outcome claims. A claim needs a checkable basis or it is left out. Use the prices and fees the user gives you, and no others.
 - A post scheduled for the future is invisible on the public blog until its time. A published post shows on every surface that carries the account's blog.
 
 ## Failure handling
 - "needs somewhere to appear": the account has no blog surface set up. Point the user to Marketing Lab, CMS, Blog settings (public slug, website URL or widget) rather than retrying.
-- A draft that opens empty in the editor means the HTML used unsupported markup; rewrite with the allowed tags.
+- A draft that opens empty in the editor means the HTML used unsupported markup; send the body again with `update_blog_post_draft` using the allowed tags, so there is still only one draft.
 - A scheduled_for in the past is refused: resend with an explicit offset, or publish now.
 
 ## Done means
@@ -44,7 +44,7 @@ Make the post easy to scan.
 
 - Structure: a short opening paragraph that says what the reader will get, then h2 sections of two to four short paragraphs each, with an h3 only inside a long section. End with a short takeaway and one next step. Do not repeat the post title as a heading in the body, because the page already shows it.
 - Lists and tables: use a bullet list for three or more parallel points and a numbered list for steps. Use a table for any comparison of numbers, such as suburbs or loan options. Keep a table to five columns or fewer.
-- Pictures: use pictures the team already has. Call list_media and use a file's file_url as the image address in an img with alt text. The featured image is set in the blog editor, so tell the person which picture you would use. Never link a picture from another website.
+- Pictures: use pictures the team already has. Call list_media and use a file's file_url as the image address in an img with alt text. Set the featured image with `update_blog_post_draft` (featured_image_url and featured_image_alt) using a file_url from `list_media`, and tell the person which picture you used. Never link a picture from another website.
 - Quotes: use a blockquote for a client's or an expert's words, and only with their permission.
 - Search and sharing: write a meta_title of about 60 characters or fewer, a meta_description of about 155 characters or fewer that makes someone want to click, and an excerpt of one or two sentences. Use two to four tags.
 - House layout: a body wrapped in <div class="vx-post"> is stored as Vexur's house layout with its own stylesheet. Use it only when the person asks for that look, and never add a style block. Otherwise send plain headings, paragraphs, lists, blockquotes, images and tables and they become editable sections.

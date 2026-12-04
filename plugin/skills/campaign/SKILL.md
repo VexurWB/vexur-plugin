@@ -3,7 +3,7 @@ name: campaign
 description: "Plans, targets, assembles, launches and reports a multi-channel hub campaign: container and audience, email, SMS and paid ad drafts, linked pages, blogs and sequences, launch, then performance. Use when the user wants to run or review a campaign, send an email blast, set a campaign audience, or draft paid ads. Paid ads: call get_skill with key ads first. It never sends SMS."
 ---
 
-> Vexur's `campaign` playbook, version 15. With the Vexur connector connected, call `get_skill` with key `campaign` first and follow that live version wherever the two differ.
+> Vexur's `campaign` playbook, version 16. With the Vexur connector connected, call `get_skill` with key `campaign` first and follow that live version wherever the two differ.
 
 # Run a multi-channel campaign
 
@@ -20,6 +20,9 @@ Every content piece exists as a draft before launch (launch publishes and arms w
 
 ## Steps
 
+### 0. Check the connections first
+Before building any piece that needs one, call `list_social_connections`, `get_integration_health` and `get_brand_kit`. Tell the person plainly what is missing (no connected social account, an expired one, an ad account or email sending that is not connected, no brand colours or logo) and where to connect it (social accounts are reconnected in Marketing Lab; the health answer names the rest). Carry on with the pieces that do not need it.
+
 ### A. Container and audience
 1. `create_campaign` with name, goal, channels, budget and dates. This is always safe to call first; every other tool attaches to it with hub_campaign_id.
 2. Set the audience in the SAME call or immediately after with `update_campaign`. Call `list_audiences` first: segment_id and pipeline stage ids are uuids that cannot be guessed. Precedence at send time is segment_id, then audience_tags, then audience_pipeline_stage_ids. Leaving all three empty means every channel targets all contacts, and the tool says so in notes[]. Never present that as deliberate targeting.
@@ -27,10 +30,10 @@ Every content piece exists as a draft before launch (launch publishes and arms w
 4. Declaring channel `sms` returns a note: MCP can draft SMS but never sends it.
 
 ### B. Email piece
-1. `create_email_campaign_draft` with hub_campaign_id, subject and html_body. Optional: preheader, description, audience, schedule_at. goal is needed when the email starts a new campaign (no hub_campaign_id): ask the person, there is no default. Omit hub_campaign_id ONLY when the email is the whole campaign; the tool then creates the container for you and returns campaign_created true.
+1. `create_email_campaign_draft` with hub_campaign_id, subject and html_body. Optional: preheader, description, audience. Do not pass schedule_at when creating a campaign email draft: it schedules the email at once and it can send before the campaign launches. Set the time afterwards with `update_email_campaign_draft` (schedule_at with arm false), so it stays a draft until `launch_campaign` arms it, the same as the newsletter-email playbook. goal is needed when the email starts a new campaign (no hub_campaign_id): ask the person, there is no default. Omit hub_campaign_id ONLY when the email is the whole campaign; the tool then creates the container for you and returns campaign_created true.
 2. With no `audience` argument the email inherits the campaign's targeting when it has any, otherwise the consent-aware newsletter audience. Check the returned `audience` object and notes[] rather than assuming.
 3. Explicit audience types and their required companion fields: newsletter (no companion), all, tags (audience.tags), contact_ids (audience.ids), segment_id (audience.segment_id). The tool rejects a type whose companion is missing; supply the companion, never switch to type all as a workaround.
-4. schedule_at is ISO 8601; no offset means Australia/Perth; past times are rejected. When the caller lacks publish permission on the team, the email saves as a DRAFT instead and the reason appears in notes[]; the call still succeeds. Report the stored status, not the intent.
+4. When you set schedule_at afterwards, it is ISO 8601; no offset means the team's timezone (Australia/Perth if none is set); past times are rejected. When the caller lacks publish permission on the team, the email saves as a DRAFT instead and the reason appears in notes[]; the call still succeeds. Report the stored status, not the intent.
 5. Never state an audience size as fact. newsletter_audience_rows can be null, and even a number is only currently matching rows: the consent gate at send time decides who actually receives. Phrase numbers as "currently matching rows".
 
 ### C. Paid piece
@@ -65,7 +68,8 @@ Meta accepts a narrow band per placement and crops anything outside it. Advantag
 - Blog: `create_blog_post_draft` with hub_campaign_id. Launch never publishes blogs; release them with `publish_blog_post`, which needs the post attached to a Website Lab site.
 - Pages: `link_landing_page_to_campaign` (page_id, campaign_id), pages already published. `list_landing_pages` with unlinked_only true finds pages still to attach.
 - Forms, calendar widgets and client video testimonials: `link_form_to_campaign`, `link_calendar_widget_to_campaign` and `link_video_testimonial_to_campaign` put them on the campaign map, and the same tools unlink them.
-- Sequences: `list_sequences` then `attach_sequence_to_campaign`. This links the sequence to the campaign; it does NOT activate it. An inactive sequence enrols nobody, and the tool says so in notes[].
+- Sequences: this playbook owns writing nurture sequences. Read `get_skill` email-design first, then `create_sequence` with hub_campaign_id (the step types it takes are listed in this playbook's `create_sequence` line). It is always created inactive. Then `list_sequences` and `attach_sequence_to_campaign`. Attaching links the sequence to the campaign; it does NOT activate it. An inactive sequence enrols nobody, and the tool says so in notes[]; a person switches it on in the automations builder.
+- Before attaching a sequence or sending an email to people who came from a form, tell the person that form leads agreed to be contacted about their enquiry only. Suggest adding the form's opt-in tick box for ongoing emails: a checkbox field added with `update_form` (or `create_form`), or in the form editor in the app. Do not write the consent wording for them; ask them for their own.
 
 ### E. Launch (gated)
 1. Preflight with `get_campaign_readiness`. It returns the same per-channel checklist the Campaign detail page shows, plus blockers[], ready_to_launch, audience_set and unscheduled_content. Use `get_campaign_performance` when you also need the full linked-asset inventory.
