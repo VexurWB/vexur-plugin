@@ -3,7 +3,7 @@ name: vexur-ai-avatar-video
 description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first, look stills, a preview still, one proof clip, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover or make_avatar_look, and before approving or editing avatar clips."
 ---
 
-> Vexur's `vexur-ai-avatar-video` playbook, version 9. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
+> Vexur's `vexur-ai-avatar-video` playbook, version 10. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
 
 # AI avatar video
 
@@ -88,3 +88,8 @@ Only use a clip the person has approved in the app (step 8); an unapproved one h
 - A talking video moves only the face.
 - There is no cheaper video preview than the still in step 4.
 - Building the avatar and deleting videos happen only in the app.
+- A transcript cannot hear pronunciation that spells the same (lead/led), so the person still listens to each clip.
+
+## Checking a scene clip and keeping one voice
+- A finished scene clip's get_avatar_video answer carries line_check: pass or fail for each quoted line, with what was heard. Show it before the person approves. On a fail, name the missing or wrong words and offer a remake with a shorter line, the brand name spelled the way it is said.
+- To keep one voice across a reel that mixes scene clips and voice-overs, make the voice-over first and pass its media_id as voiceover_media_id to make_avatar_scene_clip. It matches the voice only: the clip does not play or lip-sync the voice-over. For exact wording under graphics, use the voice-over itself on the reel (edit_reel_project set_audio voice_over) over a scene clip with no quoted line.
