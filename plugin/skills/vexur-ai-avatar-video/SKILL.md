@@ -1,9 +1,9 @@
 ---
 name: vexur-ai-avatar-video
-description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first (write it with the team's Video Script Writer, hear a risky line first, save names the voice says wrong), look stills, a preview still, one proof clip, a cheap Draft before full quality, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover, hear_avatar_line or make_avatar_look, for write_avatar_script and save_avatar_words, and before approving or editing avatar clips."
+description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first (write it with the team's Video Script Writer, hear a risky line first, save names the voice says wrong), look stills, a preview still, one proof clip, a cheap Draft before full quality, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover, hear_avatar_line or make_avatar_look, for write_avatar_script and save_avatar_words, and before approving or editing avatar clips. For a video with more than one shot (what happens throughout), use plan_avatar_story, get_avatar_story, edit_avatar_story and make_avatar_story: the scenes are planned, shown, edited, quoted and made, and the person approves and finishes them in the app."
 ---
 
-> Vexur's `vexur-ai-avatar-video` playbook, version 12. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
+> Vexur's `vexur-ai-avatar-video` playbook, version 13. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
 
 # AI avatar video
 
@@ -99,6 +99,18 @@ Only use a clip the person has approved in the app (step 8); an unapproved one h
 - If it fails a second time, stop and tell the person what the tool said. Never loop.
 - A refusal for money or limits (wallet or AI credits low, the balance could not be checked, a daily or monthly limit) means nothing was made or charged. Tell the person what the tool said and stop. If it is credits or the wallet, they top up in Vexur, then you ask for the price again. Never retry in a loop.
 - If `hear_avatar_line` times out, the take may still have been made and charged and is not saved anywhere: tell the person, and try once more only if they want to.
+
+## Videos in scenes
+When the person wants more than one shot, or asks what happens throughout the video, make it in scenes instead of one script. A video in scenes is a story: an ordered list of up to 10 scenes, each one of three kinds. Talk to camera is the person speaking the exact words (110 to 600 characters, best lip sync). Action is the person somewhere doing something (what happens, framing, 5, 8, 10 or 15 seconds, an optional line of up to 90 characters; lip sync is close, not exact; Tall 9:16 only, so none in a Wide story). Photos are Media Library pictures with slow movement, with no avatar and no cost.
+
+1. `plan_avatar_story` with the brief, a length (short about 15 seconds, medium about 30, long about 60) and Tall or Wide. The team's Video Script Writer saves a draft of 2 to 8 scenes and picks a kept look for each. It makes and charges nothing. The first and last scenes are talk (the hook and the call to action).
+2. Show the person every scene: its number, kind, look, the line or what happens, seconds and any on-screen text, and the total length. Let them change it. A photos scene comes empty: they pick pictures from the Media Library (`list_media` gives the ids and links).
+3. `edit_avatar_story` changes the title, shape, settings or the whole scene list. Send the whole list, keep each scene's `scene_id`, and a scene whose words, look, framing and length are unchanged keeps its clip. A change after the clip was made shows as Changed and is made again.
+4. `make_avatar_story` first returns each scene's price and the total and makes nothing. Show the list and the total. Only after the person agrees, call it again with `confirm_cost: true` and `agreed_cents` set to the total they agreed to. Each scene is quoted again just before it is made. If a price rises or one scene fails, it stops, keeps the scenes already made and says which are left: tell the person, and ask again for the new total. Only new, changed or failed scenes are made; a Made scene is left alone.
+5. `get_avatar_story` shows each scene as Not made, Making, Made, Failed or Changed, with the clip's watch link. Put the cost in the reply. You cannot watch or listen to a clip: say what you checked from the answers and ask the person to watch and listen.
+6. Send them to Vexur > Marketing Lab > AI Avatar > Videos to watch every scene, approve and finish. Customers approve in the app, never in the chat. Finishing builds the reel in Reel Studio to caption, add music and export. Deleting a video in scenes also happens only in the app.
+
+Not in scenes yet: hand gestures, two people in one scene, a spoken line over photos, and more than 90 seconds in all.
 
 ## What the tools cannot do
 - No second recurring character. Other people are background only, and their faces can come out as the avatar's face.
