@@ -3,7 +3,7 @@ name: vexur-ai-avatar-video
 description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first (write it with the team's Video Script Writer, hear a risky line first, save names the voice says wrong), look stills, a preview still, one proof clip, a cheap Draft before full quality, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover, hear_avatar_line or make_avatar_look, for write_avatar_script and save_avatar_words, and before approving or editing avatar clips. For a video with more than one shot (what happens throughout), use plan_avatar_story, get_avatar_story, edit_avatar_story and make_avatar_story: the scenes are planned, shown, edited, quoted and made, and the person approves and finishes them in the app."
 ---
 
-> Vexur's `vexur-ai-avatar-video` playbook, version 13. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
+> Vexur's `vexur-ai-avatar-video` playbook, version 15. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
 
 # AI avatar video
 
@@ -12,7 +12,15 @@ The person wants a video of themselves made with their AI avatar: a reel, an ad,
 
 The cost of avatar video is rejected takes, not the price per second. Words and stills are cheap, clips are not. So the order below spends on clips last: write the words, hear the risky ones, draft a talking video cheaply, and only then pay for full quality.
 
-Paid makes come out of the team's AI credits or wallet. Say the price and wait for a yes every time.
+Paid avatar makes debit the wallet. A$20 is required to start setup, not to continue. Owners and remaining legacy entitlements can have zero quotes. Show the quoted maximum for each paid step and wait for agreement. The final wallet price is actual fal cost converted at the order rate plus 20%, rounded up once to cents, within the agreed maximum.
+
+## Promotional reels
+
+For a new vertical promotion, default to one approved recording. Ask who should watch, what they should do next, which facts or offer text are confirmed and how names and codes should sound. Keep a written offer separate from its spoken pronunciation. Use an authorised source for each price, code, event date, condition and address. If the source is missing, leave the claim out or keep the draft private for verification.
+
+Use plan_avatar_story with audience, offer and call_to_action for the vertical reel. Show the script, exact end card and planned shots together. Open review_voice_in_app and let the person choose an existing recording or approve a priced new one in AI Avatar. Listen for pronunciation, extra words and the complete ending. Reuse the approved recording. In the app, fit silent action shots or real photos to it and confirm the price for the visuals. Finish in Reel editor. Check the exported file for audible speech, matching captions, correct branding, an intact ending and the exact offer. Keep export separate from permission to publish.
+
+Use scene_dialogue only when the person wants the shots to speak individually. Wide stories and dialogue projects follow the scene instructions below. Preserve existing projects. Never substitute a different speech mode because a tool input is unavailable. In that case open AI Avatar in the app.
 
 ## The path, in order
 
@@ -93,11 +101,11 @@ Only use a clip the person has approved in the app (step 8); an unapproved one h
 - A landing page video: call `list_media` with type video and take the row whose `id` equals the approved clip's `media_id` (follow `next_cursor` if it is not on the first page). Pass it in `intake.assets` on `create_landing_page` as { id: that id, name: its `file_name`, url: its `file_url`, kind: "video", source: "upload" }, then put {{VEXUR_VIDEO:primary}} where it plays. A portrait file keeps its own shape on the page. Follow the `vexur-landing-page-builder` playbook.
 
 ## When a clip fails
-- A failed or refused clip is not charged, and a free video is given back. Say so.
+- Check the job and wallet status before promising a release, refund or restored entitlement. Delayed settlement needs reconciliation before any retry.
 - If it failed (not refused): wait once, check `get_avatar_video`, then retry once with the same script, with the person's yes to the price again. If the make call itself errored or timed out and gave no `video_id`, do not make it again yet. Check `get_my_avatar` (`making_now` and `videos`) first, and retry once only if nothing was started or that video shows failed.
 - If the words were refused, tell the person the reason and ask them to reword. Never reword for them.
 - If it fails a second time, stop and tell the person what the tool said. Never loop.
-- A refusal for money or limits (wallet or AI credits low, the balance could not be checked, a daily or monthly limit) means nothing was made or charged. Tell the person what the tool said and stop. If it is credits or the wallet, they top up in Vexur, then you ask for the price again. Never retry in a loop.
+- When the wallet is low or a limit blocks a request, check the status and stop. Show the reason and ask for a fresh quote after it is resolved. Never automatically repeat a charge.
 - If `hear_avatar_line` times out, the take may still have been made and charged and is not saved anywhere: tell the person, and try once more only if they want to.
 
 ## Videos in scenes
