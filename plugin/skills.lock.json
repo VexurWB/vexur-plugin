@@ -1,6 +1,6 @@
 {
-  "content_hash": "4e56697f2e3112046cdfea9dcce0ad8252dbfcc0f79948ccae64af6e9a104d33",
-  "plugin_version": "1.0.27",
+  "content_hash": "f85c9aafc4794fee7d7247364360a1ef0a2c6b377f3cb9fbc27ca8adea82182d",
+  "plugin_version": "1.0.28",
   "skills": [
     {
       "name": "vexur-org-role",
@@ -85,7 +85,7 @@
     {
       "name": "vexur-ai-avatar-video",
       "key": "vexur-ai-avatar-video",
-      "version": 15
+      "version": 16
     },
     {
       "name": "vexur-blog",

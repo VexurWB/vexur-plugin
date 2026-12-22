@@ -3,7 +3,7 @@ name: vexur-ai-avatar-video
 description: "Make a video with the person's own AI avatar, from the readiness check to a finished cut in Reel Studio: script first (write it with the team's Video Script Writer, hear a risky line first, save names the voice says wrong), look stills, a preview still, one proof clip, a cheap Draft before full quality, then the takes, with a cost line in every reply. Use for any talking video, scene clip, voice-over or look made with make_avatar_video, make_avatar_scene_clip, make_avatar_voiceover, hear_avatar_line or make_avatar_look, for write_avatar_script and save_avatar_words, and before approving or editing avatar clips. For a video with more than one shot (what happens throughout), use plan_avatar_story, get_avatar_story, edit_avatar_story and make_avatar_story: the scenes are planned, shown, edited, quoted and made, and the person approves and finishes them in the app."
 ---
 
-> Vexur's `vexur-ai-avatar-video` playbook, version 15. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
+> Vexur's `vexur-ai-avatar-video` playbook, version 16. With the Vexur connector connected, call `get_skill` with key `vexur-ai-avatar-video` first and follow that live version wherever the two differ.
 
 # AI avatar video
 
@@ -12,7 +12,7 @@ The person wants a video of themselves made with their AI avatar: a reel, an ad,
 
 The cost of avatar video is rejected takes, not the price per second. Words and stills are cheap, clips are not. So the order below spends on clips last: write the words, hear the risky ones, draft a talking video cheaply, and only then pay for full quality.
 
-Paid avatar makes debit the wallet. A$20 is required to start setup, not to continue. Owners and remaining legacy entitlements can have zero quotes. Show the quoted maximum for each paid step and wait for agreement. The final wallet price is actual fal cost converted at the order rate plus 20%, rounded up once to cents, within the agreed maximum.
+Paid avatar makes come out of the person's wallet (the account owner's for a team member) at the provider's cost plus 20 percent, and nothing for Vexur owners and staff. Show the quoted maximum for each paid step and wait for agreement.
 
 ## Promotional reels
 
@@ -22,12 +22,20 @@ Use plan_avatar_story with audience, offer and call_to_action for the vertical r
 
 Use scene_dialogue only when the person wants the shots to speak individually. Wide stories and dialogue projects follow the scene instructions below. Preserve existing projects. Never substitute a different speech mode because a tool input is unavailable. In that case open AI Avatar in the app.
 
+## Coaching a first timer
+
+For "where am I up to" or "what will it cost", call `get_my_avatar` with `light: true` (`first_step`, `wallet`, `setup_prices`). Coach in order, and say the typical costs before the first quote: 1. record one take in the app (about a minute, words on screen, consent line first); 2. the voice (up to A$2.81) and four looks (up to A$1.10) are made together; 3. the first 15 second talking video (about A$2.30, at most A$2.60), then Keep it; 4. post it straight away from Videos with Make a post.
+
+A$20 in the wallet starts a build: a check, not a charge. A 10 second talking video is about A$1.50, an 8 second scene A$0.88 to A$1.46, a still preview A$0.28: make one before a paid scene.
+
+A scene clip cannot show a real venue or a logo, or match the last clip exactly: use their photos or own footage. After any video read every code, date, price and name back to the person. Show quote and make warnings plainly; they never block, and never reword for the person. After two remakes, stop: change the words or use a still first.
+
 ## The path, in order
 
 ### 0. Check it can be done
 Call `get_my_avatar` first. Read `avatar_ready`.
 
-AI Avatar is an early access feature that people ask for. If `blocked_by` is `not_released`, tell the person in one line: it is in early access, they ask for it with Request early access in Vexur > Marketing Lab > AI Avatar. That needs a Pro or Diamond Marketing plan (a trial can't ask yet), so if they don't see the tab or the button is greyed out, they change plan first in Vexur > Settings > Pricing. Then Vexur switches it on for them. If they had it and it was switched off, they ask Vexur support. Claude can't ask for them, and a teammate's access does not carry over. Then stop, and plan the video another way if they want one now (filmed on their phone and edited in Reel Studio).
+AI Avatar is early access. If `blocked_by` is `not_released`, tell the person in one line: they ask with Request early access in Vexur > Marketing Lab > AI Avatar (it needs a Pro or Diamond Marketing plan; a trial can't ask, so they change plan first in Vexur > Settings > Pricing). If they had it and it was switched off, they ask Vexur support. Claude can't ask for them and a teammate's access does not carry over. Then stop, and offer another way if they want a video now (filmed on their phone, edited in Reel Studio).
 - `ready: true`: carry on.
 - `ready: false`: tell the person in one line what `why` and `clears_it` say, and stop. If `retry_after` has a time, call `get_my_avatar` once after that time. If `needs_the_person` is true, only they can clear it. Do not try other tools to get around it and do not retry in a loop.
 - No avatar yet (`blocked_by` is `avatar_not_built`): the person builds it themselves in Vexur > Marketing Lab > AI Avatar. Claude can't build it. Before you send them there, pass on the filming tips, because most rejected builds come from the filming:
@@ -49,7 +57,7 @@ Nothing is generated until the person says yes to the exact words.
 - One or two short lines per clip (a talking video needs at least 110 characters). About 2.5 words a second (about 15 characters a second). Work out the length from the words and say that figure, never a round number like "2 minutes". A reel stops at 90 seconds. After a clip is made, quote the seconds the tool reports.
 - Hook, problem, how the product fixes it, call to action. The call to action's key word must appear earlier in the script.
 - Every claim and number comes from the person or their account. Never invent one.
-- Write the script the normal way, with the real spelling and capitals. The server cleans the words before the voice says them: capitals (a word in capitals is said as a word, an acronym like CBD stays as letters), "lead" (said "leed"), money like $650k, percentages, phone numbers, web and email addresses and times. Never write "leed" or lower-case a word by hand. Captions keep the real spelling.
+- Write the script the normal way, with real spelling and capitals: the server cleans the words before the voice says them (capitals, "lead", money, percentages, phone numbers, addresses, times). Never write "leed" or lower-case a word by hand. Captions keep the real spelling.
 - Every quote for a talking video, voice-over or heard line returns `spoken`: the words the voice will say and each change the server made. Read it, and tell the person what will change before they agree to the price. Lines in quotes in a scene clip description get the same fixes.
 - The clean-up cannot fix everything. A possessive on a brand name ("Vexur's") can still sound clipped, so avoid it. A name or word it says wrongly (a suburb, a surname) is fixed with `save_avatar_words`: say Mandurah as man-dura. It applies to every later line. It replaces the whole saved list, so send the current `say_it_like` from `get_my_avatar` plus the new word.
 - Before a long or risky script (a brand name, numbers, an address, a suburb), call `hear_avatar_line`. It is a voice-only take of the script at the voice-over price, quoted first like every make, and it returns a link for the person to listen to (you cannot listen) and a `hear_id`. If it sounds right, pass `hear_id` to `make_avatar_video` with the same script, speed and tone within 24 hours: the video uses that exact reading and only the picture is charged. If a word is wrong, `save_avatar_words`, then hear it again. A heard line that cannot be reused (a word changed, or it is too old) is refused with nothing charged: hear it again, or make the video without `hear_id`.
@@ -64,19 +72,19 @@ Before paying for a scene clip, call `make_avatar_scene_clip` with `preview_stil
 Make one clip of 5 to 8 seconds of the shot most likely to fail: the call to action line, a pan to another person, wind and movement. You cannot watch or listen to a clip. What you can read is in the tool answers: the status, the seconds, the script or description you sent and, for a scene clip, `line_check`.
 - For a scene clip, read `line_check` from `get_avatar_video` first. It says pass or fail for each quoted line, with what was actually heard. Show it to the person. On a fail, name the missing or wrong words and offer a remake with a shorter line and the brand name spelled the way it is said. If its status is `not_checked`, say so: the words were not checked (its `reason` says why), so the person listens for every word.
 - Then give the person the `watch_url` (it lasts about an hour) and ask them to listen and watch only for what a transcript cannot hear: lead against led, lip sync, and an invented face or logo. A talking video has no `line_check`, so ask them to listen to its words as well.
-- Never say a clip was checked when it was not watched. Change one thing per retry. After two takes of the same shot, change the line or the shot.
+- Never say a clip was checked when it was not watched. Change one thing per retry.
 
 ### 6. The takes, cheapest route first
 - `hear_avatar_line` to hear a script before any picture is paid for (step 2).
 - `make_avatar_voiceover` for lines spoken over screens or footage. It is the cheapest way to save a line, so test a risky word here first. `tone` is natural (the default), warm or calm.
 - `make_avatar_scene_clip` for every shot of the person somewhere. It is the only one where hair, clothes and background move. 5 to 15 seconds: 15 is the video model's own limit for one clip, so a longer video is several clips joined. Ask for the sound you want in the description (wind, traffic); without it the clip is near silent. A scene clip's voice is matched to theirs, not the same as the cloned voice in a voice-over or talking video. To keep one voice across a reel that mixes scene clips and voice-overs, make the voice-over first and pass its `media_id` as `voiceover_media_id` to `make_avatar_scene_clip`. It matches the voice only: the clip does not play or lip-sync the voice-over. For exact wording under graphics, use the voice-over itself on the reel (`edit_reel_project` `set_audio` `voice_over`) over a scene clip with no quoted line. Otherwise use one kind of voice for the lines in one video, or tell the person the voices may differ.
 - `make_avatar_video` only for one exact line to camera of 110 to about 150 characters (about 7 to 10 seconds). Anything under 110 characters is refused, so for a shorter line use a scene clip or a voice-over. It is one still photo with the lips moving, and on the default model it jumps a little about every 10.7 seconds, so keep it to 10 seconds or cover each join with a cutaway.
-  - Draft first: `resolution` 480P is a cheap draft to check the words, pace and look. It is always paid (a free video is 768P only). The finished draft says `draft: true`.
+  - Draft first: `resolution` 480P is a cheap draft to check the words, pace and look. The finished draft says `draft: true`.
   - When the draft is right, call `make_avatar_video` again with `from_video_id` set to the draft's `video_id` (`get_my_avatar` shows `can_upgrade: true`), the draft's script (`get_avatar_video` returns it) and the quality wanted (768P suits social; 1080P costs about twice as much). The words, voice and look are reused, so they are identical, and only the picture is charged.
   - `tone` is natural (the default), warm or calm. `speed` is the pace.
   - With a `hear_id` the quote says `hear_reused: true` and charges the picture only.
 
-A longer video, such as a 60 to 90 second VSL, is one clip per line or two, all from the same look and the same kind of voice, joined in Reel Studio (step 9), which takes up to 90 seconds. Before anything is made, write the shot list from the locked script: each line, its seconds, the kind of clip and its price, then the total seconds and the total price. Free videos are used one per clip (a talking video at 768p up to 30 seconds, or any scene clip): read `free_videos_left` from `get_my_avatar`, show that many clips as free and price the rest as paid, so the total is the price of the clips after the free ones. State the quality (768p by default, 1080p is about double the price) and the pace in the shot list. Every clip is priced and agreed on its own, so get the person's yes to the whole plan and to each price. Make the proof clip (step 5) first, then the rest. If the script runs past 90 seconds, tell the person Reel Studio stops at 90 seconds and offer to cut the script to fit.
+A longer video, such as a 60 to 90 second VSL, is one clip per line or two, all from the same look and the same kind of voice, joined in Reel Studio (step 9), which takes up to 90 seconds. Before anything is made, write the shot list from the locked script: each line, its seconds, the kind of clip and its price, then the total seconds and the total price. State the quality (768p by default, 1080p is about double the price) and the pace in the shot list. Every clip is priced and agreed on its own, so get the person's yes to the whole plan and to each price. Make the proof clip (step 5) first, then the rest. If the script runs past 90 seconds, tell the person Reel Studio stops at 90 seconds and offer to cut the script to fit.
 
 Each paid call is two calls: the first returns the price and makes nothing; the second sends `confirm_cost: true` and `agreed_cents`. Send `hub_campaign_id` on every make call for a campaign.
 
@@ -84,7 +92,7 @@ Each paid call is two calls: the first returns the price and makes nothing; the 
 Every make answer carries `usage`: what was made today and for the campaign, and the cost so far. Put `usage.cost_line` from the make answer in every reply that makes a video. `get_avatar_video` has no usage, so when you show a finished clip later, repeat the cost line from that clip's make answer. If you no longer have it, say so and do not invent one. Say the price and cost line exactly as the tool gives them.
 
 ### 8. Approve the clips
-A clip must be approved by the person whose avatar it is before it can be used. Give them the `watch_url` from `get_avatar_video`. They watch the clip and approve it themselves in Vexur: Marketing Lab > AI Avatar > Videos. Then wait. The `watch_url` works for about an hour. If the person comes back later or says the link does not open, call `get_avatar_video` again and give them the new `watch_url`. When they say it is done, check `get_avatar_video`: an approved clip has a `media_id`. Never approve for them and never on your own judgement.
+A clip must be kept by the person whose avatar it is before it can be used. Give them the `watch_url` from `get_avatar_video`. They watch the clip and press Keep it themselves in Vexur: Marketing Lab > AI Avatar > Videos (their tap is the decision). Then wait. The `watch_url` lasts about an hour: if it does not open, call `get_avatar_video` again for a new one. When they say it is done, check `get_avatar_video`: an approved clip has a `media_id`. Never approve for them and never on your own judgement.
 
 `approve_avatar_video` is for Vexur staff only (`get_my_avatar` answers `approve_in_chat: true` for them). For anyone else it is refused and approves nothing, so do not call it and do not retry it. Staff: only on their own yes to that exact clip after they watched it, with `person_said_yes: true`.
 
@@ -124,6 +132,4 @@ Not in scenes yet: hand gestures, two people in one scene, a spoken line over ph
 - No second recurring character. Other people are background only, and their faces can come out as the avatar's face.
 - Scene clips garble long lines and can drop a brand name. Short lines only.
 - A talking video moves only the face.
-- A scene clip's cheapest preview is the still in step 4. For a talking video, use a Draft (480P) and a heard line.
 - Building the avatar, replacing the voice sample, adding photos and deleting videos happen only in the app.
-- A transcript cannot hear pronunciation that spells the same (lead/led), lip sync or an invented face, so the person still listens and watches for those.
