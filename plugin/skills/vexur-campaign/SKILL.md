@@ -3,7 +3,7 @@ name: vexur-campaign
 description: "Plans, targets, assembles, launches and reports a multi-channel hub campaign: container and audience, email, SMS and paid ad drafts, linked pages, blogs and sequences, launch, then performance. Use when the user wants to run or review a campaign, send an email blast, set a campaign audience, or draft paid ads. Paid ads: call get_skill with key vexur-ads first. It never sends SMS."
 ---
 
-> Vexur's `vexur-campaign` playbook, version 17. With the Vexur connector connected, call `get_skill` with key `vexur-campaign` first and follow that live version wherever the two differ.
+> Vexur's `vexur-campaign` playbook, version 18. With the Vexur connector connected, call `get_skill` with key `vexur-campaign` first and follow that live version wherever the two differ.
 
 # Run a multi-channel campaign
 
@@ -60,7 +60,9 @@ Meta accepts a narrow band per placement and crops anything outside it. Advantag
 - If only one is possible, take 4:5. It is valid in feed and wins the most screen. It is not valid for stories or reels.
 - A 9:16 image in feed is centre cropped to 4:5, which eats a logo at the top and the last line at the bottom. Never ship 9:16 alone to an automatic placements ad set.
 - Images max 30MB. Reels max 90s, stories max 120s. Video for stories and reels needs audio; a silent master is flagged by Meta even at the right ratio.
-- Serving a different ratio per placement needs placement asset customization, which no MCP tool can express. That step is done in Ads Manager.
+- To show a different shape in each place, attach both files to the draft (`media_ids`). On an ad that links to a web address, publishing shows the 4:5 or 1:1 picture in feeds and the 9:16 one in Facebook and Instagram Stories and Reels, in one ad. Nothing needs doing in Ads Manager. Two videos work the same way when the first file attached is a video and the placements include both feeds and Stories or Reels; if Meta refuses the pair, the first video runs on its own, so check the ad after publish.
+- This does not happen on a message ad, a Facebook form ad, a carousel or a promoted existing post. A message or form ad uses the first file everywhere, so attach the 4:5 first.
+- When the two shapes are used, Meta allows fewer button types, so the button can change to Learn more. Read the publish notes to the person.
 
 ### D. Attach the rest
 - Social: `create_social_post_draft` and `create_reel_draft` with hub_campaign_id.

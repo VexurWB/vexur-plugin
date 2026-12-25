@@ -1,6 +1,6 @@
 {
-  "content_hash": "f85c9aafc4794fee7d7247364360a1ef0a2c6b377f3cb9fbc27ca8adea82182d",
-  "plugin_version": "1.0.28",
+  "content_hash": "d4c09b832da6e5a2d43a5f5251f85201e6a6ae4435be3361ef4677024aee252e",
+  "plugin_version": "1.0.29",
   "skills": [
     {
       "name": "vexur-org-role",
@@ -30,12 +30,12 @@
     {
       "name": "vexur-campaign",
       "key": "vexur-campaign",
-      "version": 17
+      "version": 18
     },
     {
       "name": "vexur-ads",
       "key": "vexur-ads",
-      "version": 8
+      "version": 9
     },
     {
       "name": "vexur-newsletter-email",
@@ -101,6 +101,11 @@
       "name": "vexur-portfolio-blueprint",
       "key": "vexur-portfolio-blueprint",
       "version": 7
+    },
+    {
+      "name": "vexur-dashboards",
+      "key": "vexur-dashboards",
+      "version": 8
     },
     {
       "name": "vexur-sales-agent",
